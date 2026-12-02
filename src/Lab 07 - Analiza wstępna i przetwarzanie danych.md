@@ -61,4 +61,4 @@ Traktowanie wartości '0' jako brakującej.
    - Dla elementów z ceną '0' Wyświetl wykres `scatter` i przeanalizuje czy istnieje korelacja między tymi elementami 
    - czy ich usunięcie wpłynie na poprawę jakości klasyfikacji? -->
 ---
-Autor: *Piotr Kaczmarek*chatterjeexi
+Autor: *Piotr Kaczmarek*
