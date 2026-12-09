@@ -38,7 +38,9 @@ Przedział ufności danego parametru *θ* mieści się w zakresie (*θ<sub>1</su
 gdzie *ɑ* jest nazywane poziomem istotności.
 
 Zadanie wykonaj na 3 sposoby:
+
 1. Zakładając poziom ufności 0.95, posortuj wektor `means` i usuń z niego po 2.5% skrajnych elementów z każdej strony. Następnie odczytaj wartości pierwszego i ostatniego elementu ze zbioru, elementy te będą kresem dolnym i górnym przedziału ufności (to samo daje `np.percentile(means, [2.5, 97.5])`).
+   
 2. Zakładając, że rozkład jest normalny, zastosuj rozkład t-Studenta i funkcję [t.interval](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html):
 
 ```python
@@ -154,7 +156,7 @@ p_value = res.pvalue
 from statsmodels.stats.power import TTestIndPower
 
 analysis = TTestIndPower()
-result = analysis.solve_power(effect, power=None, nobs1=len(rvs1), ratio=1.0, alpha=alpha)
+result = analysis.solve_power(effect, power=None, nobs1=len(rvs1), ratio=len(rvs2)/len(rvs1), alpha=alpha)
  ```
 
  W funkcji `solve_power`, podstawiając wartość `None` pod wybrany argument i uzupełniając wartości pozostałych argumentów, można wyznaczyć np. liczebność próby, która powinna zostać zarejestrowana, żeby uzyskać założoną moc testu przy szacowanej wielkości efektu. Zanim policzysz, zgadnij: ile obserwacji w każdej grupie potrzeba, żeby uzyskać moc testu na poziomie 90%? Następnie sprawdź to obliczeniowo.
