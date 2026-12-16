@@ -39,6 +39,7 @@ data['Prediction'] = res.predict(data)
 Wynikiem metody `res.summary()` jest następujący zbiór danych: ![](./_resources/lab_07a/summary.png)
 
 Warto zwrócić uwagę na następujące metryki:
+
 - `R-squared` (R2) - [współczynnik determinacji](https://pl.wikipedia.org/wiki/Wsp%C3%B3%C5%82czynnik_determinacji), wyrażony jako iloraz wariancji wyników predykowanych z modelu do wariancji wyników rzeczywistych. Jest jedną z najpopularniejszych metryk opisujących dopasowanie modelu do danych: wartość 1 oznacza idealne dopasowanie, wartość 0 - model nie lepszy niż zwracanie wartości średniej. R2 nigdy nie maleje po dodaniu kolejnej zmiennej, dlatego przy porównywaniu modeli o różnej liczbie zmiennych należy używać `Adj. R-squared`, który uwzględnia liczbę parametrów. Otrzymana wartość wskazuje na bardzo dobre dopasowanie modelu do danych.
 - `AIC`, `BIC` - kryteria informacyjne służące do **porównywania modeli** dopasowanych do tych samych danych (im mniejsza wartość tym lepiej). Pojedyncza wartość AIC/BIC nie mówi nic o jakości modelu - ma sens tylko w porównaniu z innym modelem.
 - `coef` - kolumna zawiera wyestymowane współczynniki regresji dla obciążenia (`Load`) i składową stałą (`Intercept`), kolejne kolumny zawierają błąd standardowy współczynnika (`std err`), statystykę testową (`t`), p-value (`P>|t|`) oraz przedział ufności dla poziomu ufności 0.95.
